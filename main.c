@@ -43,164 +43,266 @@ double endTimer(){
     return diff;
 }
 
+char print = 1;
 
-void testMallocChar(int size, int numTrials){
+void disablePrintingResults(){
+    print = 0;
+}
+
+void enablePrintingResults(){
+    print = 1;
+}
+
+double testMallocChar(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         char* p = malloc(size);
     }
     endTimer();
-    printf("Char Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMallocShort(int size, int numTrials){
+double testMallocShort(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         short* p = malloc(size);
     }
     endTimer();
-    printf("Short Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMallocInt(int size, int numTrials){
+double testMallocInt(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         int* p = malloc(size);
     }
     endTimer();
-    printf("Int Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMallocLong(int size, int numTrials){
+double testMallocLong(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         long long* p = malloc(size);
     }
     endTimer();
-    printf("Long Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMallocFloat(int size, int numTrials){
+double testMallocFloat(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         float* p = malloc(size);
     }
     endTimer();
-    printf("Float Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMallocDouble(int size, int numTrials){
+double testMallocDouble(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         double* p = malloc(size);
     }
     endTimer();
-    printf("Double Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Malloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testCallocChar(int size, int numTrials){
+double testCallocChar(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         char* p = calloc(size, 1);
     }
     endTimer();
-    printf("Char Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testCallocShort(int size, int numTrials){
+double testCallocShort(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         short* p = calloc(size, 1);
     }
     endTimer();
-    printf("Short Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testCallocInt(int size, int numTrials){
+double testCallocInt(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         int* p = calloc(size, 1);
     }
     endTimer();
-    printf("Int Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testCallocLong(int size, int numTrials){
+double testCallocLong(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         long long* p = calloc(size, 1);
     }
     endTimer();
-    printf("Long Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testCallocFloat(int size, int numTrials){
+double testCallocFloat(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         float* p = calloc(size, 1);
     }
     endTimer();
-    printf("Float Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testCallocDouble(int size, int numTrials){
+double testCallocDouble(int size, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         double* p = calloc(size, 1);
     }
     endTimer();
-    printf("Double Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Calloc (size %i): %lf (%lf per trial)\n", size, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testReallocChar(int startingSize, int endingSize){
-    char* p = calloc(startingSize, 1);
+int* getReallocSizes(int startingSize, int endingSize, int numAllocations){
+    int* sizes = calloc(numAllocations, 4);
+    double limit = (double)(numAllocations - 1), range = (double)endingSize - (double)startingSize;
+    for(int i=0;i<numAllocations;i++){
+        sizes[i] = ((double)i / limit) * range + (double)startingSize;
+    }
+    return sizes;
+}
+
+double testReallocChar(int startingSize, int endingSize, int numAllocations, int numTrials){
+    int* sizes = getReallocSizes(startingSize, endingSize, numAllocations);
     startTimer();
-    p = realloc(p, endingSize);
+    for(int t=0;t<numTrials;t++){
+        char* p = calloc(startingSize, 1);
+        for(int i=0;i<numAllocations;i++){
+            p = realloc(p, sizes[i]);
+        }
+    }
     endTimer();
-    printf("Char Realloc (starting size %i, ending size %i): %lf\n", startingSize, endingSize, diff);
+    if(print){
+        printf("Char Realloc (starting size %i, ending size %i, %i allocations): %lf (%lf per trial)\n", startingSize, endingSize, numAllocations, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testReallocShort(int startingSize, int endingSize){
-    short* p = calloc(startingSize, 1);
+double testReallocShort(int startingSize, int endingSize, int numAllocations, int numTrials){
+    int* sizes = getReallocSizes(startingSize, endingSize, numAllocations);
     startTimer();
-    p = realloc(p, endingSize);
+    for(int t=0;t<numTrials;t++){
+        short* p = calloc(startingSize, 1);
+        for(int i=0;i<numAllocations;i++){
+            p = realloc(p, sizes[i]);
+        }
+    }
     endTimer();
-    printf("Short Realloc (starting size %i, ending size %i): %lf\n", startingSize, endingSize, diff);
+    if(print){
+        printf("Short Realloc (starting size %i, ending size %i, %i allocations): %lf (%lf per trial)\n", startingSize, endingSize, numAllocations, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testReallocInt(int startingSize, int endingSize){
-    int* p = calloc(startingSize, 1);
+double testReallocInt(int startingSize, int endingSize, int numAllocations, int numTrials){
+    int* sizes = getReallocSizes(startingSize, endingSize, numAllocations);
     startTimer();
-    p = realloc(p, endingSize);
+    for(int t=0;t<numTrials;t++){
+        int* p = calloc(startingSize, 1);
+        for(int i=0;i<numAllocations;i++){
+            p = realloc(p, sizes[i]);
+        }
+    }
     endTimer();
-    printf("Int Realloc (starting size %i, ending size %i): %lf\n", startingSize, endingSize, diff);
+    if(print){
+        printf("Int Realloc (starting size %i, ending size %i, %i allocations): %lf (%lf per trial)\n", startingSize, endingSize, numAllocations, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testReallocLong(int startingSize, int endingSize){
-    long long* p = calloc(startingSize, 1);
+double testReallocLong(int startingSize, int endingSize, int numAllocations, int numTrials){
+    int* sizes = getReallocSizes(startingSize, endingSize, numAllocations);
     startTimer();
-    p = realloc(p, endingSize);
+    for(int t=0;t<numTrials;t++){
+        long long* p = calloc(startingSize, 1);
+        for(int i=0;i<numAllocations;i++){
+            p = realloc(p, sizes[i]);
+        }
+    }
     endTimer();
-    printf("Long Realloc (starting size %i, ending size %i): %lf\n", startingSize, endingSize, diff);
+    if(print){
+        printf("Long Realloc (starting size %i, ending size %i, %i allocations): %lf (%lf per trial)\n", startingSize, endingSize, numAllocations, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testReallocFloat(int startingSize, int endingSize){
-    float* p = calloc(startingSize, 1);
+double testReallocFloat(int startingSize, int endingSize, int numAllocations, int numTrials){
+    int* sizes = getReallocSizes(startingSize, endingSize, numAllocations);
     startTimer();
-    p = realloc(p, endingSize);
+    for(int t=0;t<numTrials;t++){
+        float* p = calloc(startingSize, 1);
+        for(int i=0;i<numAllocations;i++){
+            p = realloc(p, sizes[i]);
+        }
+    }
     endTimer();
-    printf("Float Realloc (starting size %i, ending size %i): %lf\n", startingSize, endingSize, diff);
+    if(print){
+        printf("Float Realloc (starting size %i, ending size %i, %i allocations): %lf (%lf per trial)\n", startingSize, endingSize, numAllocations, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testReallocDouble(int startingSize, int endingSize){
-    double* p = calloc(startingSize, 1);
+double testReallocDouble(int startingSize, int endingSize, int numAllocations, int numTrials){
+    int* sizes = getReallocSizes(startingSize, endingSize, numAllocations);
     startTimer();
-    p = realloc(p, endingSize);
+    for(int t=0;t<numTrials;t++){
+        double* p = calloc(startingSize, 1);
+        for(int i=0;i<numAllocations;i++){
+            p = realloc(p, sizes[i]);
+        }
+    }
     endTimer();
-    printf("Double Realloc (starting size %i, ending size %i): %lf\n", startingSize, endingSize, diff);
+    if(print){
+        printf("Double Realloc (starting size %i, ending size %i, %i allocations): %lf (%lf per trial)\n", startingSize, endingSize, numAllocations, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMemoryFillChar(int elementCount, int numTrials){
+double testMemoryFillChar(int elementCount, int numTrials){
     char* p = calloc(elementCount, 1);
     startTimer();
     for(int t=0;t<numTrials;t++){
@@ -209,10 +311,13 @@ void testMemoryFillChar(int elementCount, int numTrials){
         }
     }
     endTimer();
-    printf("Char Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMemoryFillShort(int elementCount, int numTrials){
+double testMemoryFillShort(int elementCount, int numTrials){
     short* p = calloc(elementCount, 4);
     startTimer();
     for(int t=0;t<numTrials;t++){
@@ -221,10 +326,13 @@ void testMemoryFillShort(int elementCount, int numTrials){
         }
     }
     endTimer();
-    printf("Short Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMemoryFillInt(int elementCount, int numTrials){
+double testMemoryFillInt(int elementCount, int numTrials){
     int* p = calloc(elementCount, 4);
     startTimer();
     for(int t=0;t<numTrials;t++){
@@ -233,10 +341,13 @@ void testMemoryFillInt(int elementCount, int numTrials){
         }
     }
     endTimer();
-    printf("Int Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMemoryFillLong(int elementCount, int numTrials){
+double testMemoryFillLong(int elementCount, int numTrials){
     long long* p = calloc(elementCount, 4);
     startTimer();
     for(int t=0;t<numTrials;t++){
@@ -245,10 +356,13 @@ void testMemoryFillLong(int elementCount, int numTrials){
         }
     }
     endTimer();
-    printf("Long Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMemoryFillFloat(int elementCount, int numTrials){
+double testMemoryFillFloat(int elementCount, int numTrials){
     float* p = calloc(elementCount, 4);
     startTimer();
     for(int t=0;t<numTrials;t++){
@@ -257,10 +371,13 @@ void testMemoryFillFloat(int elementCount, int numTrials){
         }
     }
     endTimer();
-    printf("Float Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMemoryFillDouble(int elementCount, int numTrials){
+double testMemoryFillDouble(int elementCount, int numTrials){
     double* p = calloc(elementCount, 4);
     startTimer();
     for(int t=0;t<numTrials;t++){
@@ -269,14 +386,18 @@ void testMemoryFillDouble(int elementCount, int numTrials){
         }
     }
     endTimer();
-    printf("Double Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Fill (element count %i): %lf (%lf per trial)\n", elementCount, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testMathChar(int numOperations, int numTrials){
+double testMathChar(int numOperations, int numTrials){
     pChar = calloc(numOperations, 1);
     for(int i=0;i<numOperations;i++){
         pChar[i] = 1;
     }
+    double total = 0.0;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -284,7 +405,10 @@ void testMathChar(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Char Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -292,7 +416,10 @@ void testMathChar(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Char Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -300,7 +427,10 @@ void testMathChar(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Char Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -308,14 +438,19 @@ void testMathChar(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Char Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Char Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
+    return total / (double)numTrials;
 }
 
-void testMathShort(int numOperations, int numTrials){
+double testMathShort(int numOperations, int numTrials){
     pShort = calloc(numOperations, 2);
     for(int i=0;i<numOperations;i++){
         pShort[i] = 1;
     }
+    double total = 0.0;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -323,7 +458,10 @@ void testMathShort(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Short Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -331,7 +469,10 @@ void testMathShort(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Short Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -339,7 +480,10 @@ void testMathShort(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Short Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -347,14 +491,19 @@ void testMathShort(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Short Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Short Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
+    return total / (double)numTrials;
 }
 
-void testMathInt(int numOperations, int numTrials){
+double testMathInt(int numOperations, int numTrials){
     pInt = calloc(numOperations, 4);
     for(int i=0;i<numOperations;i++){
         pInt[i] = 1;
     }
+    double total = 0.0;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -362,7 +511,10 @@ void testMathInt(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Int Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -370,7 +522,10 @@ void testMathInt(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Int Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -378,7 +533,10 @@ void testMathInt(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Int Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -386,14 +544,19 @@ void testMathInt(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Int Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Int Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
+    return total / (double)numTrials;
 }
 
-void testMathLong(int numOperations, int numTrials){
+double testMathLong(int numOperations, int numTrials){
     pLong = calloc(numOperations, 8);
     for(int i=0;i<numOperations;i++){
         pLong[i] = 1;
     }
+    double total = 0.0;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -401,7 +564,10 @@ void testMathLong(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Long Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -409,7 +575,10 @@ void testMathLong(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Long Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -417,7 +586,10 @@ void testMathLong(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Long Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -425,14 +597,19 @@ void testMathLong(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Long Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Long Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
+    return total / (double)numTrials;
 }
 
-void testMathFloat(int numOperations, int numTrials){
+double testMathFloat(int numOperations, int numTrials){
     pFloat = calloc(numOperations, 4);
     for(int i=0;i<numOperations;i++){
         pFloat[i] = 1;
     }
+    double total = 0.0;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -440,7 +617,10 @@ void testMathFloat(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Float Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -448,7 +628,10 @@ void testMathFloat(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Float Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -456,7 +639,10 @@ void testMathFloat(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Float Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -464,14 +650,19 @@ void testMathFloat(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Float Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Float Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
+    return total / (double)numTrials;
 }
 
-void testMathDouble(int numOperations, int numTrials){
+double testMathDouble(int numOperations, int numTrials){
     pDouble = calloc(numOperations, 8);
     for(int i=0;i<numOperations;i++){
         pDouble[i] = 1;
     }
+    double total = 0.0;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -479,7 +670,10 @@ void testMathDouble(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Double Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Addition (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -487,7 +681,10 @@ void testMathDouble(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Double Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Subtraction (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -495,7 +692,10 @@ void testMathDouble(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Double Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Multiplication (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
     startTimer();
     for(int t=0;t<numTrials;t++){
         for(int i=0;i<numOperations;i++){
@@ -503,23 +703,30 @@ void testMathDouble(int numOperations, int numTrials){
         }
     }
     endTimer();
-    printf("Double Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    if(print){
+        printf("Double Division (operation count %i): %lf (%lf per trial)\n", numOperations, diff, diff / (double)numTrials);
+    }
+    total += diff;
+    return total / (double)numTrials;
 }
 
 void recurse(int depth, int end){
     if(depth < end) recurse(depth + 1, end);
 }
 
-void testRecursion(int depth, int numTrials){
+double testRecursion(int depth, int numTrials){
     startTimer();
     for(int t=0;t<numTrials;t++){
         recurse(1, depth);
     }
     endTimer();
-    printf("Recursion (depth %i): %lf (%lf per trial)\n", depth, diff, diff / (double)numTrials);
+    if(print){
+        printf("Recursion (depth %i): %lf (%lf per trial)\n", depth, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
-void testTimer(int numTrials){
+double testTimer(int numTrials){
     double o = 0.0;
     long long testTimerStart, testTimerStartNano, testTimerEnd, testTimerEndNano, testTimerDiff, testTimerDiffNano = 0;
     startTimer();
@@ -536,10 +743,14 @@ void testTimer(int numTrials){
         o = (double)testTimerDiff + ((double)testTimerDiffNano / 1000000000.0);
     }
     endTimer();
-    printf("Timer (%i trials): %lf (%lf per trial)\n", numTrials, diff, diff / (double)numTrials);
+    if(print){
+        printf("Timer (%i trials): %lf (%lf per trial)\n", numTrials, diff, diff / (double)numTrials);
+    }
+    return diff / (double)numTrials;
 }
 
 void setup(){
+    print = 1;
     pChar = calloc(10000000, 1);
     pInt = calloc(10000000, 1);
     pLong = calloc(10000000, 1);
@@ -547,6 +758,41 @@ void setup(){
     pDouble = calloc(10000000, 1);
 }
 
+void showBarGraph(int height, int width, int minN, int maxN){
+    disablePrintingResults();
+    
+    double* bars = calloc(width, 8);
+    double range = (double)maxN - (double)minN;
+    double m = 0.0, l = (double)INT_MAX;
+    for(int i=0;i<width;i++){
+        int n = ((double)i / (double)(width - 1)) * range + (double)minN;
+        bars[i] = testReallocChar(256, 256 + 100 * n, 10, 100);
+        if(bars[i] > m){
+            m = bars[i];
+        }
+        if(bars[i] < l){
+            l = bars[i];
+        }
+    }
+
+    printf("Showing bar graph from N = %i to N = %i, width %i, height %i:\n\n", minN, maxN, width, height);
+    
+    for(int i=0;i<height;i++){
+        printf("|");
+        for(int j=0;j<width;j++){
+            if(bars[j] >= ((double)(height - i) / (double)(height)) * m){
+                printf("#");
+            }else{
+                printf(" ");
+            }
+        }
+        printf("|\n");
+    }
+
+    printf("\nShortest time is %.9lf; longest time is %.9lf.\n\n", l, m);
+
+    enablePrintingResults();
+}
 
 // testMalloc: time of malloc() function
 // testCalloc: time of calloc() function
@@ -569,13 +815,16 @@ int main(void){
     for(int test = 0; test < numRuns; test++){
         //testMallocChar(256, 100000);
         //testCallocChar(256, 100000);
-        //testReallocChar(256, 65536);
+        //testReallocChar(256, 65536, 100, 100);
         //testMemoryFillChar(256, 100000);
         //testMathChar(100000, 100);
         //testRecursion(1000, 10000);
         //testTimer(1000000);
 
-        printf("\n");
+        //printf("\n");
     }
+
+    showBarGraph(20, 100, 1, 100);
+    
     return 0;
 }
